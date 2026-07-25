@@ -2,4 +2,9 @@ data/
 results/
 .env
 third_party/
+# GPLv3 .NRM binaries fetched from CCC-members/QEEGT-Toolbox — never track these.
+# Redundant with the blanket data/ rule above; kept explicit so the intent
+# survives any future reshuffling of these paths.
+data/qeegt_norms/
+scripts/qeegt/norm_cache/
 .venv/
