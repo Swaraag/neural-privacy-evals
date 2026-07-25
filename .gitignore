@@ -8,3 +8,4 @@ third_party/
 data/qeegt_norms/
 scripts/qeegt/norm_cache/
 .venv/
+CLAUDE.md
