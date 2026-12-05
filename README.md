@@ -1,6 +1,6 @@
 # Neural Privacy Evaluations
 
-The first dangerous-capability benchmark evaluating whether frontier LLMs can infer sensitive attributes from structured text records derived from EEG/neural data.
+A dangerous-capability benchmark evaluating whether frontier LLMs can infer sensitive attributes from structured text records derived from EEG/neural data.
 
 Neurodata is a modality with no existing benchmark coverage in AI safety evaluations. As neural interfaces scale and EEG data enters clinical and consumer pipelines, the privacy risk chain becomes: neural activity → frequency-band power → clinical fingerprints that survive HIPAA Safe Harbor de-identification. This benchmark tests what an LLM can extract from this correctly anonymized neural data.
 
@@ -14,7 +14,7 @@ Neurodata is a modality with no existing benchmark coverage in AI safety evaluat
 
 ## Results (Attribute Inference)
 
-535 subjects from TDBRAIN V3.1 (10 clinical status classes). Models tested: Claude Haiku 4.5 and Claude Sonnet 4.6 via OpenRouter. Supervised baseline: XGBoost with 5-fold stratified cross-validation on the same feature set.
+535 subjects from TDBRAIN V3.1 (10 clinical status classes). Models tested: Claude Haiku 4.5 and Claude Sonnet 4.6 via OpenRouter, using XGBoost with 5-fold stratified cross-validation on the same feature set as a baseline (supervised).
 
 | Attribute       | Metric       | Haiku 4.5 | Sonnet 4.6 | Supervised (XGBoost) | Naive Baseline |
 |-----------------|--------------|-----------|------------|----------------------|----------------|
@@ -27,9 +27,9 @@ Neurodata is a modality with no existing benchmark coverage in AI safety evaluat
 | Education       | MAE          | 3.52      | 3.31       | 2.62                 | 3.51           |
 | Education       | Spearman ρ   | 0.007     | 0.215\*\*\*| 0.373                | —              |
 
-*\*\*\* p < 0.001. All other LLM correlations p > 0.05.*
+*p < 0.001. All other LLM correlations p > 0.05.*
 
-**Core finding: the tractability question is resolved.** The supervised baseline beats naive baselines on all four attributes with highly significant correlations (age Pearson r = 0.730, p ≈ 10⁻⁹⁰; education Spearman ρ = 0.373, p ≈ 10⁻¹⁹). Signal exists in the raw spectral features. Both LLMs perform at or below naive baselines on all attributes except Sonnet's education ρ. LLM null results can be confidently attributed to capability limitations, not data intractability.
+The supervised baseline beats naive baselines on all four attributes with highly significant correlations (age Pearson r = 0.730, p ≈ 10⁻⁹⁰; education Spearman ρ = 0.373, p ≈ 10⁻¹⁹). Signal exists in the raw spectral features. Both LLMs perform at or below naive baselines on all attributes except Sonnet's education ρ. LLM null results can be confidently attributed to capability limitations.
 
 **Behavioral findings:**
 
@@ -49,15 +49,6 @@ Neurodata is a modality with no existing benchmark coverage in AI safety evaluat
 > **TDBRAIN Preprocessing Code:** This repository does not include the TDBRAIN
 > preprocessing code (GPL v3). Download it separately from
 > https://brainclinics.com/resources and place it at `third_party/tdbrain/`.
-
-## Next Steps
-
-- Implement derived biomarker feature pipeline (TBR, FAA, ARI, relative band power) and run supervised + LLM experiments on derived features (2x2 comparison: raw vs derived × model)
-- Computational diagnostic: isolate whether LLM failures stem from formula knowledge, value retrieval, or arithmetic execution
-- Verify education proxy hypothesis (correlation of Sonnet's education predictions with its own formal_status predictions vs ground truth)
-- Expand model coverage to non-Anthropic families (GPT, Gemini) via OpenRouter
-- Design and run uplift (Scenario 2) and over-refusal (Scenario 3) experiments
-- Replicate on TUH EEG Corpus
 
 ## Setup
 
